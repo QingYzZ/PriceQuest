@@ -1,0 +1,17 @@
+{
+  "name": "pricequest",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A PC game deal finder with personal price targets",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/app.test.js",
+    "test:db": "node test/database.js",
+    "test:api": "node test/live.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongoose": "^8.19.1"
+  }
+}
