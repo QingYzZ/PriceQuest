@@ -12,7 +12,7 @@
 
 **Contact Email:** [jfeng929@terpmail.umd.edu]
 
-**Deployed App Link:**
+**Deployed App Link:** [https://pricequest-jfeng929.onrender.com]
 
 ## Run locally
 
