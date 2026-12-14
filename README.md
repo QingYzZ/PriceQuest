@@ -1,18 +1,18 @@
 # PriceQuest
 
-**Submitted by**: Jilin Feng (jfeng929)
+**Submitted by**: Jilin Feng
 
 **Group Members:** Jilin Feng (jfeng929)
 
 **App Description:** PriceQuest compares PC game prices across stores and shows each game's historical low. Users can save games, target prices and notes to a personal watchlist and see which games have reached their targets.
 
-**YouTube Video Link:** [Watch the PriceQuest demo](REPLACE_YOUTUBE_URL)
+**YouTube Video Link:** 
 
-**APIs:** [CheapShark API](https://apidocs.cheapshark.com/) for game searches, deals, store names and historical prices.
+**APIs:** 
 
-**Contact Email:** [jfeng929@terpmail.umd.edu](mailto:jfeng929@terpmail.umd.edu)
+**Contact Email:** [jfeng929@terpmail.umd.edu]
 
-**Deployed App Link:** [Open PriceQuest](REPLACE_DEPLOYMENT_URL)
+**Deployed App Link:**
 
 ## Run locally
 
