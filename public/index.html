@@ -1,78 +1,85 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101019">
-  <title>PriceQuest · PC game deals</title>
-  <link rel="icon" href="/pad.svg">
-  <link rel="stylesheet" href="/style.css">
-  <script defer src="/landscape.js"></script>
-  <script defer src="/prices.js"></script>
-  <script defer src="/app.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PriceQuest - PC Game Prices</title>
+    <link rel="icon" href="/pad.svg">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/prices.js" defer></script>
+    <script src="/app.js" defer></script>
 </head>
 <body>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.5 5.7C18.3 3 14.3 3.3 12 6 9.7 3.3 5.7 3 3.5 5.7c-2.1 2.6-1.6 6 1.1 8.7L12 21l7.4-6.6c2.7-2.7 3.2-6.1 1.1-8.7Z"/></symbol>
-    <symbol id="glass" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-    <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-  </svg>
-  <header><nav class="wrap">
-    <a href="#" class="brand"><img src="/pad.svg" alt="">Price<span>Quest</span></a>
-    <a href="#" id="homeLink">Discover</a>
-    <a href="#watchlist" id="listLink"><svg><use href="#heart"/></svg>Watchlist <span id="count">0</span></a>
-  </nav></header>
-  <main class="wrap">
-    <section class="hero" id="hero">
-      <canvas id="mountains" width="480" height="125" aria-hidden="true"></canvas>
-      <div class="intro">
-        <div class="eyebrow"><i></i> PC GAME DEALS</div>
-        <h1>Play more. <span>Pay less.</span></h1>
-        <p>Compare store prices and track games on your wishlist.</p>
+    <header>
+        <h1><img src="/pad.svg" alt="">PriceQuest</h1>
+        <nav>
+            <a href="#" id="homeLink">Game Deals</a> |
+            <a href="#watchlist" id="listLink">My Watchlist (<span id="count">0</span>)</a>
+        </nav>
+    </header>
+    <main>
         <form id="search" role="search">
-          <svg><use href="#glass"/></svg>
-          <input type="search" id="query" placeholder="Search PC games…" aria-label="Game title" maxlength="90">
-          <button class="primary">Search</button>
+            <fieldset>
+                <legend>Search for PC Games</legend>
+                <div class="formRow">
+                    <label for="query">Game title</label>
+                    <input type="search" id="query" maxlength="90">
+                    <label for="budget">Maximum price</label>
+                    <select id="budget">
+                        <option value="">Any price</option>
+                        <option value="5">$5</option>
+                        <option value="10">$10</option>
+                        <option value="20">$20</option>
+                        <option value="30">$30</option>
+                    </select>
+                    <button type="submit">Search</button>
+                    <button type="button" id="clear">Reset</button>
+                </div>
+            </fieldset>
         </form>
-      </div>
-    </section>
-    <p id="warning" role="alert" hidden></p>
-    <div class="toolbar">
-      <h2><svg id="topicIcon"><use href="#bolt"/></svg><span id="heading">Top deals</span></h2>
-      <div class="controls">
-        <button hidden id="clear">All deals</button>
-        <select id="budget" aria-label="Maximum price">
-          <option value="">All prices</option><option value="5">$5 or less</option>
-          <option value="10">$10 or less</option><option value="20">$20 or less</option>
-          <option value="30">$30 or less</option>
-        </select>
-        <select id="sort" aria-label="Sort games">
-          <option value="">Recommended</option><option value="price">Lowest price</option>
-          <option value="name">Title A–Z</option>
-        </select>
-        <button hidden id="refresh">Refresh prices</button>
-      </div>
-    </div>
-    <p id="listInfo" hidden>Saved for this browser. Prices update when you open this list or refresh it.</p>
-    <div id="results" aria-live="polite"></div>
-    <button id="more" hidden>Show more games</button>
-  </main>
-  <footer class="wrap">PC prices in USD · Data provided by <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a></footer>
-  <dialog id="details" aria-labelledby="gameTitle">
-    <div class="dialogHead"><h2 id="gameTitle"></h2><button id="closeDialog" aria-label="Close"><svg><use href="#close"/></svg></button></div>
-    <div id="summary"></div>
-    <form id="track">
-      <label>Target price (USD)<input id="target" type="number" min="0" max="9999.99" step="0.01" required placeholder="9.99"></label>
-      <label>Note (optional)<input id="note" maxlength="200" placeholder="Wait for the summer sale"></label>
-      <button class="primary" id="save">Add to watchlist</button>
-      <button id="remove" type="button" hidden>Remove</button>
-      <p id="formError" role="alert" hidden></p>
-    </form>
-    <h3>Compare stores</h3>
-    <div id="offers"></div>
-  </dialog>
-  <div id="toast" role="status" hidden></div>
+
+        <div class="resultsHeader">
+            <h2 id="heading">Game Deals</h2>
+            <div>
+                <label for="sort">Sort by</label>
+                <select id="sort">
+                    <option value="">Recommended</option>
+                    <option value="price">Lowest price</option>
+                    <option value="name">Title A-Z</option>
+                </select>
+                <button id="refresh" hidden>Refresh prices</button>
+            </div>
+        </div>
+        <p id="instructions">Select a game to compare store prices or add it to your watchlist.</p>
+        <p id="status" role="status" hidden></p>
+        <p id="warning" role="alert" hidden></p>
+        <div id="results" aria-live="polite"></div>
+        <button id="more" hidden>Show more games</button>
+    </main>
+    <footer>
+        Prices in USD from <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark</a>.
+    </footer>
+
+    <dialog id="details" aria-labelledby="gameTitle">
+        <img id="cover" alt="" hidden>
+        <h2 id="gameTitle"></h2>
+        <p id="summary"></p>
+        <form id="track">
+            <fieldset>
+                <legend>Watchlist</legend>
+                <label for="target">Target price (USD)</label>
+                <input id="target" type="number" min="0" max="9999.99" step="0.01" required>
+                <p><label for="note">Note (optional)</label><br>
+                    <input id="note" maxlength="200">
+                </p>
+                <button id="save" type="submit">Add to watchlist</button>
+                <button id="remove" type="button" hidden>Remove</button>
+                <button id="closeDialog" type="button">Close</button>
+                <p id="formError" role="alert" hidden></p>
+            </fieldset>
+        </form>
+        <h3>Compare Stores</h3>
+        <div id="offers"></div>
+    </dialog>
 </body>
 </html>
