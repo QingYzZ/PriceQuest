@@ -6,7 +6,7 @@
 
 **App Description:** PriceQuest compares PC game prices across stores and shows each game's historical low. Users can save games, target prices and notes to a personal watchlist and see which games have reached their targets.
 
-**YouTube Video Link:** 
+**YouTube Video Link:** [https://www.youtube.com/watch?v=TaPqisHPi5I]
 
 **APIs:** [https://apidocs.cheapshark.com/]
 
